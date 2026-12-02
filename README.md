@@ -6,7 +6,11 @@ An unofficial locale helper for the **standalone Teamfight Tactics client on mac
 
 ## Why this exists
 
-The standalone TFT launcher can resolve an unsupported zh_CN setting to en_US when Riot Client starts. The workaround discovered through live testing is to update TFT's local product metadata after Riot Client opens but before TFT starts. The helper automates that timing.
+This project started with a small observation while playing TFT on a Mac. Opening the standalone TFT application does not immediately start the game: it opens Riot Client first, and you then click Play to launch TFT.
+
+I noticed that Riot Client resets the Chinese locale to its regional default during that first launch. Changing the language before opening the application therefore did not work. However, changing it after Riot Client had opened, but before clicking Play, worked on my EUW client.
+
+The tool automates this timing. It waits for Riot Client to be running, then restores zh_CN in the standalone TFT local product metadata before TFT starts. It does not prevent every possible reset or modify the game while it is running.
 
 ## Requirements
 
@@ -22,7 +26,15 @@ Download or clone this repository, open Terminal in its directory, and run:
 bash install.sh
 ```
 
-Open Riot Client, wait about 10 seconds, then click Play. The first successful launch may download the language pack.
+### Everyday use
+
+1. Open the standalone **Teamfight Tactics** application normally on macOS.
+2. Riot Client will open automatically. Wait a few seconds (about 10 seconds is recommended for the background helper).
+3. Click **Play**.
+4. If an update appears on the first successful switch, it is a good indication that Riot may be downloading the Chinese language pack. Let the update finish.
+5. Verify that TFT displays mainland Simplified Chinese. An update alone is not proof of success, and subsequent launches may not require an update.
+
+You do not need to run the helper manually before each game.
 
 No administrator rights or third-party Python dependencies are required. Stop other locale helpers that modify the same TFT file before installing this version.
 
