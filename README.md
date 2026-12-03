@@ -12,6 +12,34 @@ I noticed that Riot Client resets the Chinese locale to its regional default dur
 
 The tool automates this timing. It waits for Riot Client to be running, then restores zh_CN in the standalone TFT local product metadata before TFT starts. It does not prevent every possible reset or modify the game while it is running.
 
+## Download the macOS App (recommended)
+
+**[Download from GitHub Releases](https://github.com/SalmonAsuka/tft-locale-macos/releases)**
+
+Requires Apple Silicon (M-series) and macOS 13 or later. The native app does not require Python, riot-locale, Homebrew or Xcode at runtime.
+
+### First-time setup
+
+1. Download the latest macOS arm64 ZIP from Releases.
+2. Extract it and drag `TFT Locale.app` into Applications.
+3. Open the app and click Enable (启用) to install the per-user background helper. No admin privileges are needed.
+4. If an older TFT-only helper is detected, choose Migration (迁移旧版) and confirm. Uninstall riot-locale separately to avoid conflicts.
+5. Click Launch TFT (启动云顶之弈), or open the standalone TFT app normally.
+
+### Live status
+
+- **客户端已打开，请等待语言更改。** — Riot Client is open; wait for the language configuration to change.
+- **客户端已打开，语言已更改完成，请点击游玩开始游戏。** — the helper has verified that the local live TFT configuration has settled on zh_CN; click Play in Riot Client.
+- An update on the first launch may download the Chinese language pack. Verify the actual in-game language.
+
+Closing the app does not stop the background helper; choose Disable (停用) to stop it. The new build has been compiled and configuration transformation self-tests passed. Future patches may affect compatibility.
+
+The app is ad-hoc signed and not Apple notarized. macOS may show an unidentified-developer warning.
+
+## Script version (optional)
+
+The instructions below are for the original Python script. Native app users can skip them.
+
 ## Requirements
 
 - macOS with the standalone TFT client installed.
@@ -73,3 +101,8 @@ The rollback restores language fields only, without reverting server or patch se
 Inspired by community locale tools, including [riot-locale](https://github.com/LindseyZ1205/riot-locale) and [LOLauncher](https://github.com/ChenglongMa/LOLauncher). This implementation is standalone and does not bundle either project.
 
 MIT License.
+
+
+## Disclaimer
+
+This is a free, open-source, non-commercial third-party community tool, not affiliated with, endorsed or sponsored by Riot Games or Tencent. It changes only local language settings; it does not provide cheats, modify game binaries, anti-cheat systems or server settings, or distribute game assets. Game names and trademarks belong to their respective owners. Software is provided as is; compatibility is not guaranteed. Users should understand the applicable terms and associated risks. Rights holders may contact the developer through GitHub.

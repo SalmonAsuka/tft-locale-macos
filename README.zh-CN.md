@@ -12,6 +12,34 @@
 
 因此，我编写了这个工具，自动检测 Riot 客户端启动，并在云顶游戏尚未启动时恢复 zh_CN，以避开启动阶段的语言重置。工具不会在游戏运行期间持续修改配置，也不能保证阻止所有未来的重置。
 
+## 下载 macOS App（推荐）
+
+**[前往 GitHub Releases 下载](https://github.com/SalmonAsuka/tft-locale-macos/releases)**
+
+支持 Apple Silicon（M 系列芯片）、macOS 13 或更高版本。图形版无需安装 Python、riot-locale、Homebrew 或 Xcode。
+
+### 首次使用
+
+1. 在 Releases 中下载最新版的 macOS arm64 ZIP 文件。
+2. 解压后，将 `TFT Locale.app` 拖到「应用程序」文件夹。
+3. 打开 TFT Locale，点击「启用」以安装当前用户的后台汉化助手。不需要管理员权限。
+4. 如果曾安装本项目旧版 TFT 专用助手，应用会显示「迁移旧版」。按提示确认即可。请另行卸载 riot-locale 以避免冲突。
+5. 点击「启动云顶之弈」，或直接从 macOS 打开独立云顶应用。
+
+### 实时汉化提示
+
+- **客户端已打开，请等待语言更改。**：后台正在等待或恢复语言设置，请不要立即点击游玩。
+- **客户端已打开，语言已更改完成，请点击游玩开始游戏。**：检测到正式服本地配置已稳定为 zh_CN，即可在 Riot 客户端点击「游玩」。
+- 首次切换如果出现更新，可能是在下载官方中文语言包；更新完成后以实际游戏语言为准。
+
+退出 App 不会关闭后台助手。如需停止，请在 App 内点击「停用」。新版本仅进行了本地编译与配置转换自检，未来游戏更新可能影响功能。
+
+当前 App 使用临时签名，尚未经过 Apple 官方公证。macOS 可能会提示无法验证开发者。
+
+## 脚本版（可选）
+
+以下说明适用于原始 Python 脚本版本；图形 App 用户无需执行。
+
 ## 使用要求
 
 - macOS，已安装独立版 TFT。
@@ -70,3 +98,8 @@ python3 "$HOME/Library/Application Support/TFTLocaleMacOS/tft_locale.py" restore
 感谢 [riot-locale](https://github.com/LindseyZ1205/riot-locale) 与 [LOLauncher](https://github.com/ChenglongMa/LOLauncher) 等社区项目提供思路。本工具独立实现，不依赖上述项目。
 
 MIT 许可证。
+
+
+## 免责声明
+
+本项目为免费、开源、非商业性的第三方社区工具，与 Riot Games 或腾讯游戏无官方关联，也未经其认可或赞助。只调整本地语言配置，不提供作弊功能，不修改游戏程序、反作弊或服务器设置，不分发游戏资源。相关游戏名称和商标归各自权利人所有。软件按现状提供，不能保证与所有版本兼容；使用者应了解服务条款及相关风险。权利人如有异议，可以通过 GitHub 联系开发者。
