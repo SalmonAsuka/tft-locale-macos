@@ -31,6 +31,8 @@ Requires Apple Silicon (M-series) and macOS 13 or later. The native app does not
 
 Starting with v0.2.2, the app reads Riot's recorded installation path first, then checks macOS application registration and the standard system and user Applications directories. Custom locations, including mounted external drives, are supported when Riot or macOS recognizes the installation.
 
+From v0.2.3, if detection fails, choose Game Location (游戏位置…) in the app. Paste the full .app path (e.g. `/Applications/Teamfight Tactics.app` or `/Volumes/Games/Teamfight Tactics.app`) or use Browse (浏览…). In Finder, locate the application, hold Option and right-click to copy its pathname. The app validates the TFT bundle and lets you revert to automatic detection. This preference does not modify Riot's installation directory.
+
 ### Live status
 
 - **客户端已打开，请等待语言更改。** — Riot Client is open; wait for the language configuration to change.
