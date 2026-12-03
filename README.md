@@ -22,9 +22,14 @@ Requires Apple Silicon (M-series) and macOS 13 or later. The native app does not
 
 1. Download the latest macOS arm64 ZIP from Releases.
 2. Extract it and drag `TFT Locale.app` into Applications.
-3. Open the app and click Enable (启用) to install the per-user background helper. No admin privileges are needed.
-4. If an older TFT-only helper is detected, choose Migration (迁移旧版) and confirm. Uninstall riot-locale separately to avoid conflicts.
-5. Click Launch TFT (启动云顶之弈), or open the standalone TFT app normally.
+3. Try opening TFT Locale. If macOS blocks the app, first verify that it came from this project's GitHub Releases and has not been tampered with. Then go to System Settings → Privacy & Security → Security, choose Open Anyway for TFT Locale, and follow the system prompt. Do not disable system-wide protections. [Apple guidance](https://support.apple.com/en-us/102445).
+4. Open the app and click Enable (启用) to install the per-user background helper. No admin privileges are needed.
+5. If an older TFT-only helper is detected, choose Migration (迁移旧版) and confirm. Uninstall riot-locale separately to avoid conflicts.
+6. Click Launch TFT (启动云顶之弈), or open the standalone TFT app normally.
+
+### Game installation location
+
+Starting with v0.2.2, the app reads Riot's recorded installation path first, then checks macOS application registration and the standard system and user Applications directories. Custom locations, including mounted external drives, are supported when Riot or macOS recognizes the installation.
 
 ### Live status
 
